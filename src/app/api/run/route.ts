@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { requireIdentity } from "../../../../cursor/identity.js";
 import { sql } from "../../../lib/db";
 import { executeTarget, RunError } from "../../../lib/execute";
+import { blockworksKey } from "../../../lib/key";
 import { isTargetId } from "../../../lib/targets";
 
 export const dynamic = "force-dynamic";
@@ -42,11 +43,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Choose a series and confirm the spend." }, { status: 400 });
   }
 
-  const key = (process.env.BLOCKWORKS_API_KEY ?? "").trim();
+  const key = blockworksKey();
   if (key === "") {
     return NextResponse.json(
       {
-        error: "The Blockworks API key is not on this server yet. Add BLOCKWORKS_API_KEY, then reload.",
+        error: "The Blockworks API key is not on this server yet. Paste it into blockworks-api-key.txt after BLOCKWORKS_API_KEY=, then reload.",
         code: "missing_key",
       },
       { status: 409 },

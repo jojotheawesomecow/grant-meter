@@ -3,3 +3,5 @@ node_modules
 .pglite
 *.log
 tsconfig.tsbuildinfo
+.env
+.env.*

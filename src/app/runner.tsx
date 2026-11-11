@@ -180,7 +180,7 @@ export function Runner({
 
       {!estimate?.keyReady ? (
         <p className="warn">
-          The API key is not on this server yet. Add BLOCKWORKS_API_KEY in the secrets prompt, then reload. Nothing is downloaded until then.
+          The API key is not on this server yet. Open blockworks-api-key.txt in the project root, paste the key after BLOCKWORKS_API_KEY=, save, and reload. Nothing is downloaded until then.
         </p>
       ) : null}
       {!signedIn ? <p className="warn">Sign in to run this. Publish the app as private so only you can open it.</p> : null}
