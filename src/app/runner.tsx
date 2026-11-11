@@ -207,9 +207,9 @@ export function Runner({
             {runs.map((run) => (
               <li key={run.id}>
                 <strong>{run.target}</strong> {run.status}
-                {run.summary?.spanSeconds ? ` \u00b7 ${formatSpan(run.summary.spanSeconds)}` : ""}
-                {run.summary?.creditsEstimated ? ` \u00b7 ${formatNumber(run.summary.creditsEstimated)} credits` : ""}
-                {run.error ? ` \u00b7 ${run.error}` : ""}
+                {run.summary?.spanSeconds ? ` · ${formatSpan(run.summary.spanSeconds)}` : ""}
+                {run.summary?.creditsEstimated ? ` · ${formatNumber(run.summary.creditsEstimated)} credits` : ""}
+                {run.error ? ` · ${run.error}` : ""}
               </li>
             ))}
           </ul>
