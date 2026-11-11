@@ -5,7 +5,7 @@
     "dev": "next dev --hostname 127.0.0.1 --port 3000",
     "build": "next build && node scripts/migrate.mjs",
     "start": "next start --hostname 127.0.0.1 --port 3000",
-    "test": "node --experimental-strip-types --test src/lib/budget.test.ts"
+    "test": "node --experimental-strip-types --test src/lib/budget.test.ts src/lib/key.test.ts"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.3.14",
