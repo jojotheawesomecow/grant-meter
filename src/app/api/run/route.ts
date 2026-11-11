@@ -46,7 +46,7 @@ export async function POST(request: Request) {
   if (key === "") {
     return NextResponse.json(
       {
-        error: "The Blockworks API key is not on this server yet. Add BLOCKWORKS_API_KEY, then reload.",
+        error: "The Blockworks API key is not on this server yet. Paste it into .env.local after BLOCKWORKS_API_KEY=, then reload.",
         code: "missing_key",
       },
       { status: 409 },
